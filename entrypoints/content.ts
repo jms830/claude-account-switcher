@@ -34,6 +34,8 @@ async function loadSettings(): Promise<Settings> {
   return { ...DEFAULT_SETTINGS, ...result[SETTINGS_KEY] };
 }
 
+// NOTE: Keep this in sync with the Account interface in entrypoints/popup/main.ts
+// (planned consolidation: entrypoints/lib/types.ts — v1.1).
 interface Account {
   id: string;
   name: string;
@@ -42,6 +44,11 @@ interface Account {
   color: string;
   sessionKey: string;
   createdAt: string;
+  // GitHub Sync fields (optional, added in v3.2.0)
+  githubPAT?: string;
+  githubRepo?: string;
+  githubWorkflow?: string;
+  claudeOrgId?: string | null;
 }
 
 interface CurrentAccount {

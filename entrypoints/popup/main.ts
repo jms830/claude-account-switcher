@@ -1,3 +1,8 @@
+// NOTE: STORAGE_KEY schema accepts optional GitHub sync fields as of v3.2.0.
+// The new fields (githubPAT, githubRepo, githubWorkflow, claudeOrgId) are all
+// optional, so existing v3 records continue to load and save without migration.
+// Keep this Account interface in sync with the duplicate definition in
+// entrypoints/content.ts (planned consolidation: entrypoints/lib/types.ts — v1.1).
 const STORAGE_KEY = 'claude_accounts_v3';
 const SETTINGS_KEY = 'claude_switcher_settings';
 const COLORS = ['#c96442','#e57373','#f06292','#ba68c8','#9575cd','#7986cb','#64b5f6','#4fc3f7','#4db6ac','#81c784'];
@@ -10,6 +15,11 @@ interface Account {
   color: string;
   sessionKey: string;
   createdAt: string;
+  // GitHub Sync fields (optional, added in v3.2.0)
+  githubPAT?: string;
+  githubRepo?: string;        // e.g. "seerinteractive/agents-infra"
+  githubWorkflow?: string;    // e.g. "skill-sync.yml" (defaults to this if unset)
+  claudeOrgId?: string | null; // one-time write field; nulled after first sync
 }
 
 interface Settings {
