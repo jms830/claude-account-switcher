@@ -1,3 +1,16 @@
+// ============================================================================
+// DEPRECATED — this Tampermonkey userscript is superseded by the WXT Chrome
+// extension in this repository. The userscript will NOT receive new features
+// (including the GitHub Sync deploy flow added in v3.2.0).
+//
+// For new installs, build the extension with `npm install && npm run build`
+// and load `.output/chrome-mv3/` as an unpacked extension. See README.md
+// for instructions.
+//
+// This file remains as a fallback for users still on Tampermonkey. It will
+// be deleted in v4.0.0.
+// ============================================================================
+
 // ==UserScript==
 // @name         Claude Account Switcher
 // @namespace    https://github.com/jms830
