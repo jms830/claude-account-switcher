@@ -1,6 +1,6 @@
 {
   "name": "claude-account-switcher",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Gmail-style account switcher for Claude.ai",
   "private": true,
   "type": "module",
@@ -12,5 +12,9 @@
   },
   "devDependencies": {
     "wxt": "^0.20.11"
+  },
+  "dependencies": {
+    "tweetnacl": "^1.0.3",
+    "tweetnacl-sealedbox-js": "^1.2.0"
   }
 }
