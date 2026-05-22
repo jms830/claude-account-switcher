@@ -324,6 +324,72 @@
     .btn-cancel:hover { background: #4a4a47; }
     .btn-save { background: #c96442; color: #fff; }
     .btn-save:hover { background: #b85a3a; }
+    /* GitHub Sync */
+    #github-sync-section {
+      padding: 10px 16px 12px 16px;
+      background: #1e1e1c;
+      border-bottom: 1px solid #3f3f3c;
+      display: none;
+    }
+    #github-sync-section.visible { display: block; }
+    .github-sync-btn {
+      width: 100%;
+      padding: 9px 12px;
+      background: #2a2a28;
+      border: 1px solid #3f3f3c;
+      border-radius: 6px;
+      color: #f5f4ef;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+    .github-sync-btn:hover {
+      border-color: #c96442;
+      background: rgba(201,100,66,0.08);
+    }
+    .github-sync-btn:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+    .github-sync-target {
+      font-size: 10px;
+      color: #888;
+      text-align: center;
+      margin-top: 6px;
+      font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+    }
+    .github-sync-status {
+      font-size: 11px;
+      color: #aaa;
+      text-align: center;
+      margin-top: 6px;
+      padding: 6px 8px;
+      background: #252522;
+      border-radius: 4px;
+      display: none;
+      word-break: break-word;
+    }
+    .github-sync-status.active { display: block; }
+    .github-sync-status.success { color: #4ade80; }
+    .github-sync-status.error { color: #f87171; }
+    .github-sync-status.partial { color: #fbbf24; }
+    .github-sync-status a {
+      color: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .github-sync-last {
+      font-size: 10px;
+      color: #666;
+      text-align: center;
+      margin-top: 4px;
+    }
+
   </style>
 </head>
 <body>
@@ -355,6 +421,12 @@
           <div class="account-email">Visit claude.ai to switch</div>
         </div>
       </div>
+    </div>
+    <div id="github-sync-section">
+      <button class="github-sync-btn" id="sync-github-btn">Sync to GitHub</button>
+      <div class="github-sync-target" id="github-sync-target"></div>
+      <div class="github-sync-status" id="github-sync-status"></div>
+      <div class="github-sync-last" id="github-sync-last"></div>
     </div>
     <div id="list-label" class="section-label">Saved Accounts</div>
     <div id="accounts-list"></div>
